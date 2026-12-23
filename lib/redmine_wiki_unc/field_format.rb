@@ -6,7 +6,11 @@ module RedmineWikiUnc
       if value.present?
         h = RedmineWikiUnc::UncHelper.new
         begin
-          h.get_tag([value, File.basename(value)])
+          if h.is_unc?(value)
+            h.get_tag([value, File.basename(value)])
+          else
+            h.get_tag([value])
+          end
         rescue
           value
         end
