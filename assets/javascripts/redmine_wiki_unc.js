@@ -1,3 +1,6 @@
+// Redmine Wiki UNC plugin JavaScript functions
+
+// Paste handler with modal for UNC paths in wiki editor
 (function () {
   if(typeof jsToolBar === 'undefined') return false;
   const uncMacroRegex = /\{\{unc\(([^\s,]+)(?:,\s*([^)]+))?\)\}\}/i;
@@ -376,4 +379,84 @@
     };
   }
   setupPasteHandler();
+}());
+
+
+// Paste handler for custom fields with UNC paths
+(function() {
+  const customFieldPasteElements = new WeakSet();
+  let customFieldPasteObserver = null;
+
+  function setupCustomFieldPasteHandler() {
+    const inputs = Array.from(document.querySelectorAll("input.path_unc_cf"));
+
+    inputs.forEach((input) => {
+      if (customFieldPasteElements.has(input)) return;
+      if (input.dataset.uncPathPasteHandler) return;
+
+      // Duplicate handler prevention
+      input.dataset.uncPathPasteHandler = true;
+
+      input.addEventListener("paste", (e) => {
+        const isAllSelected =
+          input.selectionStart === 0 &&
+          input.selectionEnd === input.value.length;
+        if (input.value.trim() !== "" && !isAllSelected) return;
+
+        const clipboardData = e.clipboardData || window.clipboardData;
+        if (!clipboardData || !clipboardData.getData) return;
+
+        const html = clipboardData.getData("text/html");
+        if (!html) return;
+
+        const documentFragment = $('<dummy/>').html(html);
+        const anchor = documentFragment.find("a").eq(0);
+        if (!anchor.length) return;
+
+        const url = anchor.attr("href");
+        const text = anchor.text().trim();
+        if (!url) return;
+
+        e.preventDefault();
+
+        // const link = '"' + (text || url) + '":' + url;  // Textile style
+        const link = `[${text || url}](${url})`;  // Markdown style
+        const start = input.selectionStart;
+        const end = input.selectionEnd;
+
+        input.value =
+          input.value.substring(0, start) +
+          link +
+          input.value.substring(end);
+
+        const newPosition = start + link.length;
+        input.setSelectionRange(newPosition, newPosition);
+        input.dispatchEvent(new Event("input", { bubbles: true }));
+      });
+      customFieldPasteElements.add(input);
+    });
+  }
+
+  function startCustomFieldPasteHandler() {
+    setupCustomFieldPasteHandler();
+
+    const target = document.getElementById("all_attributes");
+    if (!target) return;
+
+    if (!customFieldPasteObserver) {
+      customFieldPasteObserver = new MutationObserver(
+        setupCustomFieldPasteHandler,
+      );
+      customFieldPasteObserver.observe(target, {
+        childList: true,
+        subtree: true,
+      });
+    }
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", startCustomFieldPasteHandler);
+  } else {
+    startCustomFieldPasteHandler();
+  }
 }());
