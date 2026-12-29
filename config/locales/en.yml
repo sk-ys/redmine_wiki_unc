@@ -7,6 +7,7 @@ en:
   label_path_unc: unc file/directory path
   label_decode: Decode
   label_regenerate_text_to_display: Regenerate text to display
+  label_display_full_unc_path_for_email: Display full UNC path for email
   message_copy_path: Copy path
   message_copied: Copied!
   message_failed_to_copy: Failed to copy
