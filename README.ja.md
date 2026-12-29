@@ -1,4 +1,4 @@
-# Redmine Wiki UNC plugin
+# Redmine Wiki UNC Extended
 
 このプラグインを使うと、Redmine の Wiki エディタでネットワーク上の共有ファイルやフォルダへの UNC リンクを作成できます。
 また、HTTP、Markdown、Textile リンクにも対応し、カスタムフィールドでも利用できます。
@@ -35,15 +35,15 @@ Redmine 5.0以降
 
 ```console
 cd $(REDMINE_HOME)/plugins
-git clone https://github.com/sk-ys/redmine_wiki_unc.git
+git clone https://github.com/sk-ys/redmine_wiki_unc_extended.git
 cd $(REDMINE_HOME)
 bundle exec rake redmine:plugins
 ```
 
 #### 1-2. Git を利用しない場合
 
-<https://github.com/sk-ys/redmine_wiki_unc> からダウンロードし、
-`$(REDMINE_HOME)/plugins/redmine_wiki_unc` に展開して下さい。
+<https://github.com/sk-ys/redmine_wiki_unc_extended> からダウンロードし、
+`$(REDMINE_HOME)/plugins/redmine_wiki_unc_extended` に展開して下さい。
 
 ### 2. 配置後の処理
 
@@ -76,7 +76,7 @@ bundle exec rake redmine:plugins
 
 ## プラグイン設定
 
-**管理 -> プラグイン -> Redmine Wiki Unc plugin -> 設定** を開きます。
+**管理 -> プラグイン -> Redmine Wiki UNC Extended -> 設定** を開きます。
 
 - **メールにUNCパス全体を表示する**: メール通知時に UNC パス全体を文字列として表示します（`file://` リンクにはなりません）。
 - **UNCパスのコピーボタンを表示する**: UNCリンクの横にコピーボタンを表示します。
@@ -100,7 +100,7 @@ https://www.redmine.org
 git を使ってインストールした場合は、次のコマンドで更新します。
 
 ```console
-cd $(REDMINE_HOME)/plugins/redmine_wiki_unc
+cd $(REDMINE_HOME)/plugins/redmine_wiki_unc_extended
 git pull origin
 ```
 

@@ -1,4 +1,4 @@
-# Redmine Wiki UNC plugin
+# Redmine Wiki UNC Extended
 
 This plugin creates UNC links to shared network files and folders in the Redmine Wiki editor.
 It also supports HTTP, Markdown, and Textile links and can be used with custom fields.
@@ -35,7 +35,7 @@ Redmine 5.0 or later
 
 ```console
 cd $(REDMINE_HOME)/plugins
-git clone https://github.com/sk-ys/redmine_wiki_unc.git
+git clone https://github.com/sk-ys/redmine_wiki_unc_extended.git
 cd $(REDMINE_HOME)
 bundle exec rake redmine:plugins
 ```
@@ -43,8 +43,8 @@ bundle exec rake redmine:plugins
 #### 1-2. Without Git
 
 Download the plugin from
-<https://github.com/sk-ys/redmine_wiki_unc> and extract it into
-`$(REDMINE_HOME)/plugins/redmine_wiki_unc`.
+<https://github.com/sk-ys/redmine_wiki_unc_extended> and extract it into
+`$(REDMINE_HOME)/plugins/redmine_wiki_unc_extended`.
 
 ### 2. After installation
 
@@ -79,7 +79,7 @@ Download the plugin from
 
 ## Plugin settings
 
-Open **Administration -> Plugins -> Redmine Wiki Unc plugin -> Configure**.
+Open **Administration -> Plugins -> Redmine Wiki UNC Extended -> Configure**.
 
 - **Display full UNC path for email**: in email notifications, display the complete UNC path as text
   (it is not converted to a `file://` link).
@@ -104,7 +104,7 @@ https://www.redmine.org
 If the plugin was installed with Git, update it with:
 
 ```console
-cd $(REDMINE_HOME)/plugins/redmine_wiki_unc
+cd $(REDMINE_HOME)/plugins/redmine_wiki_unc_extended
 git pull origin
 ```
 
