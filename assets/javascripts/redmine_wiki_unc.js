@@ -289,7 +289,17 @@
     WikiUnc.fn.copyTextToClipboard = function (target, event) {
       event.preventDefault();
 
-      const jQueryUiTooltip = document.querySelector(".ui-tooltip-content");
+      const setTooltipMessage = function(button, message) {
+        $(button).attr("title", message);
+        
+        const jQueryUiTooltip = document.querySelector(".ui-tooltip-content");
+        const tooltipId = button.getAttribute("aria-describedby");
+        const tooltip = document.getElementById(tooltipId) || jQueryUiTooltip;
+
+        if (tooltip) {
+          tooltip.textContent = message;
+        }
+      };
 
       try {
         if (window.copyToClipboard) {
@@ -300,22 +310,10 @@
           // Redmine 5 and earlier
           copyTextToClipboard(target);
         }
-        if (jQueryUiTooltip) {
-          if (jQueryUiTooltip.innerHTML == WikiUnc.context.messageCopyPath) {
-            jQueryUiTooltip.innerHTML = WikiUnc.context.messageCopied;
-          }
-        } else {
-          $(target).attr("title", WikiUnc.context.messageCopied);
-        }
+        setTooltipMessage(target, WikiUnc.context.messageCopied);
       } catch (err) {
         console.error("Failed to copy text: ", err);
-        if (jQueryUiTooltip) {
-          if (jQueryUiTooltip.innerHTML == WikiUnc.context.messageCopyPath) {
-            jQueryUiTooltip.innerHTML = WikiUnc.context.messageFailedToCopy;
-          }
-        } else {
-          $(target).attr("title", WikiUnc.context.messageFailedToCopy);
-        }
+        setTooltipMessage(target, WikiUnc.context.messageFailedToCopy);
         return false;
       }
       return true;

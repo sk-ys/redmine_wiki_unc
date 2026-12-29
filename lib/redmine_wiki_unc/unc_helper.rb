@@ -79,6 +79,10 @@ module RedmineWikiUnc
       return nil, nil
     end
 
+    def copy_icon_svg_tag
+      ApplicationController.helpers.sprite_icon('copy', icon_only: true, size: 12)
+    end
+
     def get_tag(args)
       return "(No parameters are specified. A UNC path is needed at least.)" if args.empty?
       url, label = parse_args(args)
@@ -102,7 +106,7 @@ module RedmineWikiUnc
               " title='#{I18n.t(:message_copy_path)}'" \
               " onclick='WikiUnc.fn.copyTextToClipboard(this, arguments[0])'" \
               " onmouseover='$(this).attr({title: \"#{I18n.t(:message_copy_path)}\"})'>" \
-              "</button>"
+              "#{copy_icon_svg_tag}</button>"
         end
         html += "</span>"
       end

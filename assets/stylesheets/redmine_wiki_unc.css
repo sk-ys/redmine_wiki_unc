@@ -9,6 +9,10 @@ span.path_unc_outer button.path_unc.icon {
   cursor: pointer;
   border: none;
   background-color: transparent;
+
+  &:has(svg) {
+    padding: 0;
+  }
 }
 
 span.path_unc_outer:hover button.path_unc.icon {
