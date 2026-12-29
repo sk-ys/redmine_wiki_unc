@@ -130,3 +130,8 @@ In this case, the generated HTML is:
 Links can be created from the Wiki toolbar.
 
 ![Wiki UNC toolbar](toolbar.png)
+
+## License
+
+This fork is distributed under the GNU General Public License v2.0.
+Although the original repository did not specify a license, this plugin is considered to comply with the GNU General Public License v2 (GPLv2) of Redmine.

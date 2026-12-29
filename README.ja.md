@@ -126,3 +126,8 @@ UNC のパスを表示せず、ラベルを指定できます。
 Wikiのツールバーからリンクを作成できます。
 
 ![Wiki UNC toolbar](toolbar.png)
+
+## ライセンス
+
+このフォークは GNU General Public License v2.0 で公開しています。
+なお、オリジナルのリポジトリにはライセンスが明記されていませんが、Redmine の GNU General Public License v2（GPLv2）に準拠しているとみなしています。
