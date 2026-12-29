@@ -3,14 +3,14 @@ require_dependency File.expand_path('../lib/redmine_wiki_unc_hooks', __FILE__)
 require_dependency File.expand_path('../lib/redmine_wiki_unc/unc_helper.rb', __FILE__)
 require_dependency File.expand_path('../lib/redmine_wiki_unc/field_format.rb', __FILE__)
 
-Redmine::Plugin.register :redmine_wiki_unc do
+Redmine::Plugin.register :redmine_wiki_unc_extended do
   name 'Redmine Wiki UNC Extended plugin'
   author 'Takashi Oguma (original), sk-ys'
   author_url 'https://github.com/bearmini'
   # url 'https://github.com/bearmini/redmine_wiki_unc'  # Original plugin URL
   url 'https://github.com/sk-ys/redmine_wiki_unc_extended'
   description 'This is a plugin for macro of Redmine Wiki'
-  version '0.1.0'
+  version '0.1.1'
   settings default: {
     display_full_unc_path_for_email: '1',
     display_copy_link_button: '1',

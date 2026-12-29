@@ -86,8 +86,8 @@ module RedmineWikiUnc
     def get_tag(args)
       return "(No parameters are specified. A UNC path is needed at least.)" if args.empty?
       url, label = parse_args(args)
-      display_full_unc_path_for_email = Setting.plugin_redmine_wiki_unc[:display_full_unc_path_for_email] == '1'
-      display_copy_link_button = Setting.plugin_redmine_wiki_unc[:display_copy_link_button] != '0'
+      display_full_unc_path_for_email = Setting.plugin_redmine_wiki_unc_extended[:display_full_unc_path_for_email] == '1'
+      display_copy_link_button = Setting.plugin_redmine_wiki_unc_extended[:display_copy_link_button] != '0'
       is_unc = is_unc?(args[0])
       unc = trim(args[0]) if is_unc
 
