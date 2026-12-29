@@ -1,14 +1,15 @@
 # Japanese strings go here
 ja:
-  label_insert_link: ネットワークフォルダ/ファイルへのリンクの挿入
-  label_try_link: リンクのテスト
-  label_address: アドレス
-  label_text_to_display: 表示文字列
-  label_path_unc: ネットワークフォルダ/ファイルパス
-  label_decode: デコード
-  label_regenerate_text_to_display: 表示文字列を再生成する
-  label_display_full_unc_path_for_email: メールにUNCパス全体を表示する
-  label_display_copy_link_button: UNCパスのコピーボタンを表示する
-  message_copy_path: パスをコピーする
-  message_copied: コピーしました！
-  message_failed_to_copy: コピーに失敗しました
+  wiki_unc_extended:
+    label_insert_link: ネットワークフォルダ/ファイルへのリンクの挿入
+    label_try_link: リンクのテスト
+    label_address: アドレス
+    label_text_to_display: 表示文字列
+    label_path_unc: ネットワークフォルダ/ファイルパス
+    label_decode: デコード
+    label_regenerate_text_to_display: 表示文字列を再生成する
+    label_display_full_unc_path_for_email: メールにUNCパス全体を表示する
+    label_display_copy_link_button: UNCパスのコピーボタンを表示する
+    message_copy_path: パスをコピーする
+    message_copied: コピーしました！
+    message_failed_to_copy: コピーに失敗しました

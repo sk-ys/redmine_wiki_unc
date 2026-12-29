@@ -1,10 +1,10 @@
 <p>
-  <label for="display_full_unc_path_for_email"><%= l(:label_display_full_unc_path_for_email) %></label>
+  <label for="display_full_unc_path_for_email"><%= l('wiki_unc_extended.label_display_full_unc_path_for_email') %></label>
   <input type="hidden" name="settings[display_full_unc_path_for_email]" value="0">
   <%= check_box_tag 'settings[display_full_unc_path_for_email]', '1', @settings[:display_full_unc_path_for_email] == '1' %>
 </p>
 <p>
-  <label for="display_copy_link_button"><%= l(:label_display_copy_link_button) %></label>
+  <label for="display_copy_link_button"><%= l('wiki_unc_extended.label_display_copy_link_button') %></label>
   <input type="hidden" name="settings[display_copy_link_button]" value="0">
   <%= check_box_tag 'settings[display_copy_link_button]', '1', @settings[:display_copy_link_button] == '1' %>
 </p>

@@ -103,9 +103,9 @@ module RedmineWikiUnc
         if display_copy_link_button
           html += "<button class='path_unc icon-only icon icon-copy'" \
               " data-clipboard-text='#{unc}'" \
-              " title='#{I18n.t(:message_copy_path)}'" \
+              " title='#{I18n.t('wiki_unc_extended.message_copy_path')}'" \
               " onclick='WikiUnc.fn.copyTextToClipboard(this, arguments[0])'" \
-              " onmouseleave='$(this).attr({title: \"#{I18n.t(:message_copy_path)}\"})'>" \
+              " onmouseleave='$(this).attr({title: \"#{I18n.t('wiki_unc_extended.message_copy_path')}\"})'>" \
               "#{copy_icon_svg_tag}</button>"
         end
         html += "</span>"
