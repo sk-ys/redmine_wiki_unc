@@ -5,9 +5,12 @@ require_dependency File.expand_path('../lib/redmine_wiki_unc/field_format.rb', _
 
 Redmine::Plugin.register :redmine_wiki_unc do
   name 'Redmine Wiki Unc plugin'
-  author 'Takashi Oguma'
+  author 'Takashi Oguma (original), sk-ys'
+  author_url 'https://github.com/bearmini'
+  # url 'https://github.com/bearmini/redmine_wiki_unc'  # Original plugin URL
+  url 'https://github.com/sk-ys/redmine_wiki_unc'
   description 'This is a plugin for macro of Redmine Wiki'
-  version '0.0.4'
+  version '0.1.0'
   settings default: {
     display_full_unc_path_for_email: '1',
     display_copy_link_button: '1',
