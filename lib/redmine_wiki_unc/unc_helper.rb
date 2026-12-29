@@ -105,7 +105,7 @@ module RedmineWikiUnc
               " data-clipboard-text='#{unc}'" \
               " title='#{I18n.t(:message_copy_path)}'" \
               " onclick='WikiUnc.fn.copyTextToClipboard(this, arguments[0])'" \
-              " onmouseover='$(this).attr({title: \"#{I18n.t(:message_copy_path)}\"})'>" \
+              " onmouseleave='$(this).attr({title: \"#{I18n.t(:message_copy_path)}\"})'>" \
               "#{copy_icon_svg_tag}</button>"
         end
         html += "</span>"

@@ -290,14 +290,14 @@
       event.preventDefault();
 
       const setTooltipMessage = function(button, message) {
-        $(button).attr("title", message);
-        
         const jQueryUiTooltip = document.querySelector(".ui-tooltip-content");
         const tooltipId = button.getAttribute("aria-describedby");
         const tooltip = document.getElementById(tooltipId) || jQueryUiTooltip;
 
         if (tooltip) {
           tooltip.textContent = message;
+        } else {
+          button.setAttribute("title", message);
         }
       };
 
