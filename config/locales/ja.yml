@@ -1,5 +1,6 @@
 # Japanese strings go here
 ja:
+  label_path_unc: ネットワークフォルダ/ファイルパス
   wiki_unc_extended:
     label_insert_link: ネットワークフォルダ/ファイルへのリンクの挿入
     label_try_link: リンクのテスト

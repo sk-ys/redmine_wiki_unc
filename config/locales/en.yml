@@ -1,5 +1,6 @@
 # English strings go here
 en:
+  label_path_unc: unc file/directory path
   wiki_unc_extended:
     label_insert_link: Insert link
     label_try_link: Try link
