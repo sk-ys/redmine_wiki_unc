@@ -51,6 +51,14 @@ Download the plugin from
 - Restart Redmine after placing the plugin.
 - A database migration is not required.
 
+### Migration from the original plugin
+
+If you are using the original `redmine_wiki_unc` plugin, remove the existing plugin first,
+and then install this plugin.
+
+The macro syntax is compatible with the original plugin, so existing
+`{{unc(...)}}` notation can continue to be used.
+
 ## Usage
 
 1. In a location that supports Wiki notation, write the `unc` macro:
