@@ -83,6 +83,7 @@ module RedmineWikiUnc
       return "(No parameters are specified. A UNC path is needed at least.)" if args.empty?
       url, label = parse_args(args)
       display_full_unc_path_for_email = Setting.plugin_redmine_wiki_unc[:display_full_unc_path_for_email] == '1'
+      display_copy_link_button = Setting.plugin_redmine_wiki_unc[:display_copy_link_button] != '0'
       is_unc = is_unc?(args[0])
       unc = trim(args[0]) if is_unc
 
@@ -95,12 +96,14 @@ module RedmineWikiUnc
       if is_unc
         html += "<span class='full_unc_path_for_email'>\"#{unc}\"</span>" if display_full_unc_path_for_email
         # Note: Use button tag instead of a tag to prevent an error with the Redmine Lightbox 2 plugin.
-        html += "<button class='path_unc icon-only icon icon-copy'" \
-            " data-clipboard-text='#{unc}'" \
-            " title='#{I18n.t(:message_copy_path)}'" \
-            " onclick='WikiUnc.fn.copyTextToClipboard(this, arguments[0])'" \
-            " onmouseover='$(this).attr({title: \"#{I18n.t(:message_copy_path)}\"})'>" \
-            "</button>"
+        if display_copy_link_button
+          html += "<button class='path_unc icon-only icon icon-copy'" \
+              " data-clipboard-text='#{unc}'" \
+              " title='#{I18n.t(:message_copy_path)}'" \
+              " onclick='WikiUnc.fn.copyTextToClipboard(this, arguments[0])'" \
+              " onmouseover='$(this).attr({title: \"#{I18n.t(:message_copy_path)}\"})'>" \
+              "</button>"
+        end
         html += "</span>"
       end
       return html.html_safe

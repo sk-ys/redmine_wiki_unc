@@ -10,6 +10,7 @@ Redmine::Plugin.register :redmine_wiki_unc do
   version '0.0.4'
   settings default: {
     display_full_unc_path_for_email: '1',
+    display_copy_link_button: '1',
   },
   partial: 'settings/wiki_unc_settings'
 
